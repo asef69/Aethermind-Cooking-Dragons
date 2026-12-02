@@ -212,6 +212,7 @@ log('rendering frames');
 const top = k => `<div class="top"><div class="brand"><img src="/app/assets/favicon.svg" alt="">RxGuard BD</div><div class="rail">${SECTIONS.map((s, i) => `<span class="${i === k ? 'on' : i < k ? 'done' : ''}">${i + 1} · ${s.name}</span>`).join('')}</div></div>`;
 const tags = v => `<div class="tags">${(v.tags || []).map(([t, kind]) => `<span class="tag ${kind || ''}">${esc(t)}</span>`).join('')}</div>`;
 const team = (cfg.teamName || '').trim(), unis = (cfg.universities || '').trim(), url = (cfg.liveUrl || '').trim();
+const members = (cfg.members || '').trim();
 function frameHtml(seg) {
   const v = VISUALS[seg.visual], cap = esc(seg.text);
   const head = (cls = '') => `<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../fonts.css"><link rel="stylesheet" href="../frame.css"></head><body class="${cls}">`;
@@ -231,7 +232,8 @@ function frameHtml(seg) {
       `<p class="eyebrow">Aethermind 2026 · Round 1 · Medical &amp; Healthcare</p><h1>RxGuard BD</h1>` +
       `<p class="tag2">AI medicine safety and a hyperlocal pharmacy network for Bangladesh</p>` +
       `<div class="pills"><span class="pill teal">SDG 3.8 · Affordable essential medicines</span><span class="pill orange">SDG 3.d · Antimicrobial-resistance risk</span></div>` +
-      (team ? `<p class="team">Team ${esc(team)}${unis ? ' · ' + esc(unis) : ''}</p>` : '') +
+      (team ? `<p class="team"><b class="tname">Team ${esc(team)}</b>${unis ? ' · ' + esc(unis) : ''}` +
+        (members ? `<br>${esc(members)}` : '') + '</p>' : '') +
       `</div><img class="tphone" src="../shots/${v.shot}.png" style="border-radius:${r}px" alt=""></div><div class="capband">${cap}</div></body></html>`;
   }
   if (v.layout === 'sdg') {

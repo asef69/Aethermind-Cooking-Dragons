@@ -15,7 +15,7 @@ Timed to Rulebook §3.3. Hard limit **3:00**; aim for **2:50** to leave a margin
 
 | Time | On screen | Narration |
 |---|---|---|
-| 0:00 | Team on camera, name lower-third: *Team `<name>` · `<universities>`* | "We're Team `<name>`, and this is **RxGuard BD**." |
+| 0:00 | Team on camera, name lower-third: *Team Cooking Dragons · Kazi Asef Kabir, Arib Zaman, Mahdiat Tarannum, Adiba Noor Morshed · `<universities>`* | "We're Team **Cooking Dragons**, and this is **RxGuard BD**." |
 | 0:05 | A real messy handwritten prescription (blur any patient name) | "In Bangladesh, about half of audited prescriptions are hard to read. Interactions slip through, antibiotics get misused, and families overpay. Medicines are about two-thirds of what we pay out of pocket for health." |
 | 0:20 | Mockup home screen `#/` | "RxGuard BD is a free app that makes every prescription safe and affordable, paid for by the pharmacies that use it." |
 

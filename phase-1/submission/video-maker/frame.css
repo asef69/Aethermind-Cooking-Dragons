@@ -44,7 +44,8 @@ h1 { font-family: 'Plus Jakarta Sans', Arial, sans-serif; font-weight: 800; font
 .pill.teal { background: #D5ECE6; color: #0A4F45; }
 .pill.orange { background: #F7E1D6; color: #8A3414; }
 .pill.ghost { background: rgba(255, 255, 255, 0.1); color: #E6F0ED; }
-.team { font-size: 30px; color: #B9D3CC; }
+.team { font-size: 28px; line-height: 1.45; color: #B9D3CC; }
+.tname { color: #F4F8F6; font-weight: 700; }
 .tphone { height: 790px; box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.6); }
 
 /* SDG */
