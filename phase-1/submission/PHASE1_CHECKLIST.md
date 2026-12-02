@@ -28,13 +28,15 @@ Local copies in this folder:
 - [`RxGuard_BD_Pitch_Deck.html`](RxGuard_BD_Pitch_Deck.html): same deck with fonts and images built in. To regenerate the PDF after an edit, open it in Edge or Chrome, press Ctrl+P, choose *Save as PDF*, set margins to *None* and turn on *Background graphics*.
 
 - [x] Slide 1: Team Cooking Dragons · BUET · rxguard-bd.vercel.app
-- [x] Slide 4: the interview-results blanks are replaced by a "How we validate demand" card (10 pharmacy owners, 15 patients, 20-shop pilot target). If you do run interviews before 5 Dec, you can swap in real counts and a quote.
+- [x] Slide 4: the interview-results card is removed; the slide shows market size and who pays / who uses.
 - [ ] Upload to Google Drive. Share it as **"Anyone with the link: Viewer"** and test it in a private window.
 
 ### 2. Video pitch: YouTube, at most 3 minutes
 Ready-made videos (2:59, 1080p, built from the mockup and the deck):
-- [`RxGuard_BD_Video_Pitch.mp4`](RxGuard_BD_Video_Pitch.mp4): AI narration and on-screen captions. The AI voice is labelled on screen (§7.2).
-- [`RxGuard_BD_Video_Pitch_no_voice.mp4`](RxGuard_BD_Video_Pitch_no_voice.mp4): captions only, so a team member can record their own voice over it in CapCut or Clipchamp. A human voice scores better.
+- [`RxGuard_BD_Video_Pitch.mp4`](RxGuard_BD_Video_Pitch.mp4): **upload this one.** Your own recorded narration (`video-maker/voice/narration.m4a`), synced to the screens, with captions. No AI-voice label is needed.
+- Backups: [`RxGuard_BD_Video_Pitch_ai_voice.mp4`](RxGuard_BD_Video_Pitch_ai_voice.mp4) (AI voice, labelled on screen) and [`RxGuard_BD_Video_Pitch_no_voice.mp4`](RxGuard_BD_Video_Pitch_no_voice.mp4) (captions only).
+
+To re-record: replace `video-maker/voice/narration.m4a`, update the cue times in `video-maker/voice/cues.json` and rebuild. Removing `voiceTrack` from `video_config.json` switches back to the AI voice.
 
 The title card shows the team name, BUET and the four member photos from `video-maker/team/`. To change them, edit [`video-maker/video_config.json`](video-maker/video_config.json) and rebuild with `node video-maker/make_video.mjs`. This needs ffmpeg; `python -m pip install imageio-ffmpeg` provides one, then set `FFMPEG` to its path.
 

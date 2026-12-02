@@ -9,6 +9,7 @@
   ],
   "universities": "BUET",
   "liveUrl": "rxguard-bd.vercel.app",
+  "voiceTrack": "voice/cues.json",
   "voice": "Microsoft Zira Desktop",
   "rate": 1
 }

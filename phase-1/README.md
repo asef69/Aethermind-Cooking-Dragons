@@ -7,7 +7,7 @@ Aethermind 2026 · Category 2.2 Medical & Healthcare · UN SDG 3 (Target 3.8 pri
 |---|---|
 | Live frontend mockup | https://rxguard-bd.vercel.app |
 | Pitch deck (7 slides) | [`submission/RxGuard_BD_Pitch_Deck.pdf`](submission/RxGuard_BD_Pitch_Deck.pdf) |
-| Video pitch (2:59) | [`submission/RxGuard_BD_Video_Pitch.mp4`](submission/RxGuard_BD_Video_Pitch.mp4) |
+| Video pitch (under 3:00, team voice) | [`submission/RxGuard_BD_Video_Pitch.mp4`](submission/RxGuard_BD_Video_Pitch.mp4) |
 | Mockup source code | [`rxguard-bd/`](rxguard-bd/) (see its [README](rxguard-bd/README.md)) |
 
 ## What's in this folder
@@ -17,8 +17,9 @@ Aethermind 2026 · Category 2.2 Medical & Healthcare · UN SDG 3 (Target 3.8 pri
 | `rxguard-bd/` | Static frontend mockup (HTML, CSS, vanilla JS, hardcoded sample data), deployed to Vercel |
 | `submission/RxGuard_BD_Pitch_Deck.pdf` | Pitch deck / Lean Canvas, at most 7 slides |
 | `submission/RxGuard_BD_Pitch_Deck.html` | The same deck as one self-contained page, for regenerating the PDF |
-| `submission/RxGuard_BD_Video_Pitch.mp4` | Video pitch with captions and an AI-generated narration voice, labelled on screen |
-| `submission/RxGuard_BD_Video_Pitch_no_voice.mp4` | Same video with captions only, for recording a human voice-over |
+| `submission/RxGuard_BD_Video_Pitch.mp4` | **Final video pitch**: narrated by the team (Kazi Asef Kabir's own voice), with captions |
+| `submission/RxGuard_BD_Video_Pitch_ai_voice.mp4` | Backup version with an AI-generated narration voice, labelled on screen |
+| `submission/RxGuard_BD_Video_Pitch_no_voice.mp4` | Backup version with captions only |
 | `submission/VIDEO_SCRIPT.md` | Timed narration script for the four rulebook sections |
 | `submission/video-maker/` | Tooling that renders the video from the mockup and the deck. It is not part of the product |
 | `submission/PHASE1_CHECKLIST.md` | Deadlines and the pre-submission checklist |

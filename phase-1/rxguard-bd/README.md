@@ -138,6 +138,7 @@ Or open `index.html` directly in a browser.
 - **Fonts:** Inter, Hind Siliguri, Caveat and IBM Plex Mono via Google Fonts (SIL Open Font License).
 - **Icons:** hand-written inline SVG paths in the style of Feather Icons (MIT).
 - **Images:** none of the visuals are AI-generated. The prescription and challan in the mockup are rendered with HTML and CSS.
+- **Video pitch:** narrated by a team member in their own voice. The screens and captions were assembled with a script (ffmpeg and headless Edge); the captions follow our written script. An offline speech-to-text model (faster-whisper) was used only to time the captions to the recording.
 - Brand names appear only to illustrate how a real prescription looks. Prices are illustrative, not real MRPs.
 
 ## Medical disclaimer

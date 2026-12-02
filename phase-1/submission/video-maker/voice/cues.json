@@ -1,0 +1,37 @@
+{
+  "_about": "Cue sheet for the recorded narration. t = where the cue starts in narration.m4a (seconds; snapped to the quietest moment within +-snap s unless exact is true). pause = seconds of silence added before the cue's speech (the new screen shows during it). section: 0 intro, 1 how it works, 2 SDG, 3 future plan.",
+  "file": "voice/narration.m4a",
+  "end": 170.8,
+  "tail": 0.4,
+  "maxTotal": 179.5,
+  "cues": [
+    { "t": 0, "section": 0, "visual": "title", "text": "We're Team Cooking Dragons, and this is RxGuard BD." },
+    { "t": 5.49, "section": 0, "visual": "problem", "text": "In Bangladesh, about half of audited prescriptions are hard to read." },
+    { "t": 9.69, "section": 0, "visual": "problem", "text": "Interactions slip through, antibiotics get misused, and families overpay." },
+    { "t": 15.14, "section": 0, "visual": "problem", "text": "Medicines are about two-thirds of what we pay out of pocket for health." },
+    { "t": 20.1, "section": 0, "visual": "home", "text": "RxGuard BD is a free app that makes every prescription safe and affordable, paid for by the pharmacies that use it." },
+
+    { "t": 28.94, "pause": 1.0, "section": 1, "visual": "scan", "text": "A patient takes a photo of the prescription. OpenCV straightens it and cleans up shadows and contrast." },
+    { "t": 36.18, "pause": 0.6, "section": 1, "visual": "crop", "text": "Pretrained PaddleOCR finds each medicine line, and the user can fix a box in two seconds." },
+    { "t": 42.03, "pause": 0.6, "section": 1, "visual": "decode", "text": "Each line goes to our own TrOCR model, fine-tuned on over 4,600 images of Bangladeshi doctors' handwriting," },
+    { "t": 49.45, "exact": true, "section": 1, "visual": "decode", "text": "and a fuzzy matcher links the read to more than 21,000 registered Bangladeshi medicines." },
+    { "t": 56.6, "pause": 0.6, "section": 1, "visual": "pending", "text": "If we're under 80% sure, we never guess." },
+    { "t": 61.22, "exact": true, "section": 1, "visual": "pending", "text": "Here, Motigut looks like Motival, which is a completely different drug. The patient picks from the top three." },
+    { "t": 72.07, "pause": 0.6, "section": 1, "visual": "inter", "text": "Then the safety engine runs. It uses fixed database lookups, not a chatbot:" },
+    { "t": 77.3, "exact": true, "section": 1, "visual": "inter", "text": "DDInter for interactions, a duplicate-molecule check, and the WHO AWaRe list for antibiotics." },
+    { "t": 84.53, "pause": 0.6, "section": 1, "visual": "inter2", "text": "It just caught a major heart-rhythm interaction, the same omeprazole prescribed twice, and a WHO Watch antibiotic." },
+    { "t": 93.34, "pause": 0.6, "section": 1, "visual": "savings", "text": "Next, it shows registered brands with the same molecule and strength at a lower unit price." },
+    { "t": 98.98, "exact": true, "section": 1, "visual": "savings", "text": "Here, that's 21% off this prescription." },
+    { "t": 101.89, "pause": 0.6, "section": 1, "visual": "schedule", "text": "Shorthand like 1+0+1 becomes a Bangla morning, noon and night schedule with voice, plus reminders to finish the antibiotic course." },
+    { "t": 113.66, "pause": 0.6, "section": 1, "visual": "pharmacies", "text": "Finally, it shows which nearby pharmacies have the medicines in stock right now, and the patient can reserve them." },
+    { "t": 120.39, "pause": 0.6, "section": 1, "visual": "intake", "text": "That stock comes from our Pharmacy OS. A shopkeeper photographs the distributor's challan, with no typing." },
+    { "t": 127.5, "pause": 0.6, "snap": 0.12, "section": 1, "visual": "dashboard", "text": "Our second model, LightGBM trained on six years of pharmacy sales, flags batches that will expire before they sell." },
+
+    { "t": 135.69, "pause": 1.0, "section": 2, "visual": "sdg", "text": "We target SDG 3.8, affordable essential medicines, measured in taka saved and dangerous combinations caught per prescription," },
+    { "t": 144.25, "exact": true, "section": 2, "visual": "sdg", "text": "and SDG 3.d, cutting antimicrobial-resistance risk, measured by Watch antibiotics flagged and courses completed." },
+
+    { "t": 152.3, "pause": 0.3, "snap": 0.5, "section": 3, "visual": "business", "text": "Pharmacies pay 500 to 1,200 taka a month." },
+    { "t": 157.65, "exact": true, "section": 3, "visual": "business", "text": "We'll start with 1,500 shops in Dhaka clusters like Mitford and Badda, then grow nationwide." },
+    { "t": 166.69, "section": 3, "visual": "end", "text": "RxGuard BD: safer prescriptions, for every family." }
+  ]
+}

@@ -1,6 +1,9 @@
-// Builds the RxGuard BD Round 1 video pitch from the live mockup, the pitch deck and Windows text-to-speech.
+// Builds the RxGuard BD Round 1 video pitch from the live mockup, the pitch deck and a narration track.
 // Usage:  node make_video.mjs            (needs Microsoft Edge and ffmpeg; set FFMPEG=path\to\ffmpeg.exe if not on PATH)
-// Output: ../RxGuard_BD_Video_Pitch.mp4 (AI voice + captions) and ../RxGuard_BD_Video_Pitch_no_voice.mp4 (captions only)
+// With "voiceTrack" in video_config.json (a cue file, see voice/cues.json): uses the team's recorded voice
+//   -> ../RxGuard_BD_Video_Pitch.mp4
+// Without it: Windows text-to-speech
+//   -> ../RxGuard_BD_Video_Pitch_ai_voice.mp4 (AI voice + captions) and ../RxGuard_BD_Video_Pitch_no_voice.mp4 (captions only)
 
 import http from 'node:http';
 import fs from 'node:fs';
@@ -18,7 +21,8 @@ const BUILD = process.env.VIDEO_BUILD_DIR || cfg.buildDir || path.join(os.tmpdir
 const FFMPEG = process.env.FFMPEG || cfg.ffmpeg || 'ffmpeg';
 const EDGE = [cfg.edge, 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Microsoft/Edge/Application/msedge.exe'].find(p => p && fs.existsSync(p));
 const FPS = 30, XF = 0.5, LEAD = 0.35, MIN_GAP = 0.45, MAX_EXTRA = 2.2;
-const OUT_VOICE = path.join(SUB, 'RxGuard_BD_Video_Pitch.mp4');
+const VOICE = cfg.voiceTrack ? JSON.parse(fs.readFileSync(path.resolve(HERE, cfg.voiceTrack), 'utf8')) : null;
+const OUT_VOICE = path.join(SUB, VOICE ? 'RxGuard_BD_Video_Pitch.mp4' : 'RxGuard_BD_Video_Pitch_ai_voice.mp4');
 const OUT_SILENT = path.join(SUB, 'RxGuard_BD_Video_Pitch_no_voice.mp4');
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -178,6 +182,35 @@ function readWav(file) {
 }
 const dur = l => l.pcm.length / 48000;
 
+let segs = [], TOTAL;
+if (VOICE) {
+  // ---------- 2b. recorded narration: cut at the cue points (snapped to the quietest moment nearby),
+  // with a short beat added where the cue says so (usually where the screen changes)
+  log('using recorded narration', VOICE.file);
+  const SR = 24000;
+  const raw = execFileSync(FFMPEG, ['-v', 'error', '-i', path.resolve(HERE, VOICE.file), '-af', VOICE.filter || 'highpass=f=70,afftdn=nf=-25,loudnorm=I=-16:TP=-1.5:LRA=11',
+    '-ac', '1', '-ar', String(SR), '-f', 's16le', '-'], { maxBuffer: 1 << 30 });
+  const W10 = SR / 100, energy = [];
+  for (let i = 0; (i + 1) * W10 * 2 <= raw.length; i++) { let s = 0; for (let j = i * W10; j < (i + 1) * W10; j++) { const v = raw.readInt16LE(j * 2); s += v * v; } energy.push(s / W10); }
+  const snap = (t, r = VOICE.snap ?? 0.45) => {
+    let best = t, bv = Infinity;
+    for (let f = Math.max(2, Math.round((t - r) * 100)); f <= Math.min(energy.length - 3, Math.round((t + r) * 100)); f++) {
+      const v = energy[f - 2] + energy[f - 1] + energy[f] + energy[f + 1] + energy[f + 2];
+      if (v < bv) { bv = v; best = f / 100; }
+    }
+    return best;
+  };
+  const at = t => Math.round(t * SR) * 2;
+  const cues = VOICE.cues.map((c, i) => ({ ...c, id: 'v' + String(i).padStart(2, '0'), from: i === 0 ? 0 : (c.exact ? c.t : snap(c.t, c.snap ?? VOICE.snap ?? 0.45)) }));
+  let shift = 0;
+  cues.forEach((c, i) => {
+    const to = i + 1 < cues.length ? cues[i + 1].from : VOICE.end;
+    segs.push({ ...c, start: c.from + shift, lead: c.pause || 0, pcm: raw.subarray(at(c.from), Math.min(at(to), raw.length)) });
+    shift += c.pause || 0;
+  });
+  TOTAL = Math.min(VOICE.end + shift + (VOICE.tail ?? 0.4), VOICE.maxTotal ?? 179.5);
+  segs.forEach((s, i) => { s.dur = (i + 1 < segs.length ? segs[i + 1].start : TOTAL) - s.start; });
+} else {
 log('generating narration');
 LINES.forEach(l => { l.rate = cfg.rate || 0; });
 tts(LINES);
@@ -192,7 +225,6 @@ for (let k = 0; k < SECTIONS.length; k++) {
 }
 
 // Timeline: each section starts exactly on its rulebook boundary; spare time becomes pauses between lines.
-const segs = [];
 for (let k = 0; k < SECTIONS.length; k++) {
   const sec = SECTIONS[k], ls = LINES.filter(l => l.section === k);
   const base = ls.map(l => LEAD + dur(l) + MIN_GAP);
@@ -205,7 +237,8 @@ for (let k = 0; k < SECTIONS.length; k++) {
     segs.push({ ...l, start: t, dur: d }); t += d;
   });
 }
-const TOTAL = SECTIONS[SECTIONS.length - 1].end;
+TOTAL = SECTIONS[SECTIONS.length - 1].end;
+}
 
 // ---------- 3. frames
 log('rendering frames');
@@ -280,7 +313,7 @@ try { fs.rmSync(PROFILE, { recursive: true, force: true }); } catch { /* Edge ma
 // ---------- 4. narration track
 const sampleRate = 24000, totalBytes = Math.round(TOTAL * sampleRate) * 2;
 const pcm = Buffer.alloc(totalBytes);
-for (const s of segs) { const at = Math.round((s.start + LEAD) * sampleRate) * 2; s.pcm.copy(pcm, at, 0, Math.min(s.pcm.length, totalBytes - at)); }
+for (const s of segs) { const at = Math.round((s.start + (s.lead ?? LEAD)) * sampleRate) * 2; s.pcm.copy(pcm, at, 0, Math.min(s.pcm.length, totalBytes - at)); }
 const hdr = Buffer.alloc(44);
 hdr.write('RIFF', 0); hdr.writeUInt32LE(36 + totalBytes, 4); hdr.write('WAVE', 8); hdr.write('fmt ', 12); hdr.writeUInt32LE(16, 16);
 hdr.writeUInt16LE(1, 20); hdr.writeUInt16LE(1, 22); hdr.writeUInt32LE(sampleRate, 24); hdr.writeUInt32LE(sampleRate * 2, 28);
@@ -312,15 +345,21 @@ fs.writeFileSync(path.join(CLIPS, 'list.txt'), list.join('\n'));
 const silentTmp = path.join(BUILD, 'silent.mp4');
 execFileSync(FFMPEG, [...q, '-f', 'concat', '-safe', '0', '-i', path.join(CLIPS, 'list.txt'), '-c', 'copy', '-movflags', '+faststart', silentTmp], { stdio: 'inherit' });
 enc.push('-movflags', '+faststart');
+if (VOICE) {
+  // recorded human voice: no AI-voice label needed
+  execFileSync(FFMPEG, ['-y', '-hide_banner', '-loglevel', 'error', '-i', silentTmp, '-i', NARR, '-map', '0:v', '-map', '1:a', '-t', TOTAL.toFixed(3),
+    '-c:v', 'copy', '-c:a', 'aac', '-b:a', '160k', '-ar', '48000', '-movflags', '+faststart', OUT_VOICE], { stdio: 'inherit' });
+} else {
 // silent version gets a quiet audio track too, so every player and YouTube treat it as a normal video
 execFileSync(FFMPEG, ['-y', '-hide_banner', '-loglevel', 'error', '-i', silentTmp, '-f', 'lavfi', '-t', TOTAL.toFixed(3), '-i', 'anullsrc=r=48000:cl=stereo',
   '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '96k', '-shortest', '-movflags', '+faststart', OUT_SILENT], { stdio: 'inherit' });
 execFileSync(FFMPEG, ['-y', '-hide_banner', '-loglevel', 'error', '-stats', '-i', silentTmp, '-loop', '1', '-framerate', String(FPS), '-i', path.join(BUILD, 'frames', 'ailabel.png'), '-i', NARR,
   '-filter_complex', '[0:v][1:v]overlay=0:0:shortest=1,format=yuv420p[v]', '-map', '[v]', '-map', '2:a', '-t', TOTAL.toFixed(3),
   ...enc, '-c:a', 'aac', '-b:a', '160k', '-ar', '48000', OUT_VOICE], { stdio: 'inherit' });
+}
 
 fs.writeFileSync(path.join(BUILD, 'timeline.json'), JSON.stringify(segs.map(({ pcm, ...s }) => ({ ...s, speech: +dur({ pcm }).toFixed(2) })), null, 1));
 const fmt = t => `${Math.floor(t / 60)}:${(t % 60).toFixed(1).padStart(4, '0')}`;
 log('timeline:');
 for (const s of segs) log(`${fmt(s.start)}  [${SECTIONS[s.section].name}] ${s.visual.padEnd(10)} ${s.text}`);
-log('done:', OUT_VOICE, '|', OUT_SILENT, '| total', fmt(TOTAL));
+log('done:', OUT_VOICE, VOICE ? '' : '| ' + OUT_SILENT, '| total', fmt(TOTAL));
