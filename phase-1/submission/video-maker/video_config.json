@@ -1,6 +1,12 @@
 {
   "teamName": "Cooking Dragons",
   "members": "Kazi Asef Kabir, Arib Zaman, Mahdiat Tarannum, Adiba Noor Morshed",
+  "teamPhotos": [
+    { "name": "Kazi Asef Kabir", "photo": "team/asef.jpg" },
+    { "name": "Arib Zaman", "photo": "team/arib.jpg" },
+    { "name": "Mahdiat Tarannum", "photo": "team/mahdiat.jpg" },
+    { "name": "Adiba Noor Morshed", "photo": "team/adiba.jpg" }
+  ],
   "universities": "BUET",
   "liveUrl": "rxguard-bd.vercel.app",
   "voice": "Microsoft Zira Desktop",

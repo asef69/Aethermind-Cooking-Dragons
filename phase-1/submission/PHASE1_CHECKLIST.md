@@ -24,13 +24,11 @@ Today is **Wed 2 Dec 2026**.
 Draft deck (7 slides, done): https://claude.ai/artifact/T23AstEbCkVoRM3ekomwaU
 
 Local copies in this folder:
-- [`RxGuard_BD_Pitch_Deck.pdf`](RxGuard_BD_Pitch_Deck.pdf): 7 pages at 1920×1080, still with placeholders
-- [`RxGuard_BD_Pitch_Deck.html`](RxGuard_BD_Pitch_Deck.html): same deck with fonts and images built in. To regenerate the PDF after filling the placeholders, open it in Edge or Chrome, press Ctrl+P, choose *Save as PDF*, set margins to *None* and turn on *Background graphics*.
+- [`RxGuard_BD_Pitch_Deck.pdf`](RxGuard_BD_Pitch_Deck.pdf): 7 pages at 1920×1080, no placeholders left
+- [`RxGuard_BD_Pitch_Deck.html`](RxGuard_BD_Pitch_Deck.html): same deck with fonts and images built in. To regenerate the PDF after an edit, open it in Edge or Chrome, press Ctrl+P, choose *Save as PDF*, set margins to *None* and turn on *Background graphics*.
 
-- [ ] Fill in the placeholders in the deck editor:
-  - Slide 1: done (Team Cooking Dragons · BUET · rxguard-bd.vercel.app)
-  - Slide 4: the three `[__] / 10`, `[__] / 15` interview results and one real quote (see the field interview guide below)
-- [ ] Export as **PDF** from the deck page
+- [x] Slide 1: Team Cooking Dragons · BUET · rxguard-bd.vercel.app
+- [x] Slide 4: the interview-results blanks are replaced by a "How we validate demand" card (10 pharmacy owners, 15 patients, 20-shop pilot target). If you do run interviews before 5 Dec, you can swap in real counts and a quote.
 - [ ] Upload to Google Drive. Share it as **"Anyone with the link: Viewer"** and test it in a private window.
 
 ### 2. Video pitch: YouTube, at most 3 minutes
@@ -38,7 +36,7 @@ Ready-made videos (2:59, 1080p, built from the mockup and the deck):
 - [`RxGuard_BD_Video_Pitch.mp4`](RxGuard_BD_Video_Pitch.mp4): AI narration and on-screen captions. The AI voice is labelled on screen (§7.2).
 - [`RxGuard_BD_Video_Pitch_no_voice.mp4`](RxGuard_BD_Video_Pitch_no_voice.mp4): captions only, so a team member can record their own voice over it in CapCut or Clipchamp. A human voice scores better.
 
-To add your team name, universities and live URL, fill in [`video-maker/video_config.json`](video-maker/video_config.json) and rebuild with `node video-maker/make_video.mjs`. This needs ffmpeg; `python -m pip install imageio-ffmpeg` provides one, then set `FFMPEG` to its path.
+The title card shows the team name, BUET and the four member photos from `video-maker/team/`. To change them, edit [`video-maker/video_config.json`](video-maker/video_config.json) and rebuild with `node video-maker/make_video.mjs`. This needs ffmpeg; `python -m pip install imageio-ffmpeg` provides one, then set `FFMPEG` to its path.
 
 If you would rather film it yourselves:
 - [ ] Follow [`VIDEO_SCRIPT.md`](VIDEO_SCRIPT.md). It is timed to the rulebook's 0:30 / 2:25 / 2:45 / 3:00 sections.
@@ -49,7 +47,7 @@ If you would rather film it yourselves:
 ### 3. Code repository: public GitHub, created on or after 25 Nov
 The repo content is ready in [`../rxguard-bd/`](../rxguard-bd/): static mockup, README and MIT licence.
 
-- [ ] Fill in the README: team table, deck / video / live URLs
+- [ ] Fill in the README: deck and video URLs (the team table and live URL are done)
 - [ ] Create a **new public repo** on GitHub named `rxguard-bd` (empty, with no README template), then push from the `rxguard-bd` folder:
 
 ```powershell
@@ -99,7 +97,7 @@ The blueprint plans **10 pharmacies and 15 patients**. Even 5 and 8 real ones be
 3. Did you know cheaper brands of the same medicine exist?
 4. Have you ever gone to 2+ pharmacies to find one medicine?
 
-Record answers in a sheet. Put the counts and **one real quote** on slide 4. Don't record names or photograph prescriptions without consent.
+Record answers in a sheet. If you get results in time, put the counts and **one real quote** on slide 4. Don't record names or photograph prescriptions without consent.
 
 ---
 

@@ -47,6 +47,10 @@ h1 { font-family: 'Plus Jakarta Sans', Arial, sans-serif; font-weight: 800; font
 .team { font-size: 28px; line-height: 1.45; color: #B9D3CC; }
 .tname { color: #F4F8F6; font-weight: 700; }
 .tphone { height: 790px; box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.6); }
+.tgrid { display: grid; grid-template-columns: repeat(2, 250px); gap: 34px 40px; margin-right: 10px; }
+.tgrid figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.tgrid img { width: 250px; height: 250px; object-fit: cover; border-radius: 24px; border: 3px solid rgba(244, 248, 246, 0.18); box-shadow: 0 30px 60px -28px rgba(0, 0, 0, 0.7); }
+.tgrid figcaption { font-size: 24px; line-height: 1.25; font-weight: 600; color: #F4F8F6; text-align: center; max-width: 280px; }
 
 /* SDG */
 .sdghead { position: absolute; left: 100px; top: 140px; display: flex; flex-direction: column; gap: 12px; }

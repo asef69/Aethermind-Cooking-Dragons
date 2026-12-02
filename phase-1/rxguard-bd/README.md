@@ -112,14 +112,12 @@ Year-1 target: 1,500 Dhaka pharmacies, onboarded in dense clusters (Mitford, Mir
 
 ## Team: Cooking Dragons (BUET)
 
-| Member | Role | University | GitHub |
-|---|---|---|---|
-| Kazi Asef Kabir | `<role>` | BUET | [asef69](https://github.com/asef69) |
-| Arib Zaman | `<role>` | BUET | `<handle>` |
-| Mahdiat Tarannum | `<role>` | BUET | `<handle>` |
-| Adiba Noor Morshed | `<role>` | BUET | `<handle>` |
-
-Planned roles to assign: Team Leader (product, pitch and field research) · AI / ML · Backend and data · Frontend.
+| Member | University |
+|---|---|
+| Kazi Asef Kabir ([asef69](https://github.com/asef69)) | BUET |
+| Arib Zaman | BUET |
+| Mahdiat Tarannum | BUET |
+| Adiba Noor Morshed | BUET |
 
 ## Run the mockup locally
 

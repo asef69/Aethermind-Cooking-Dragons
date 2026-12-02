@@ -30,7 +30,7 @@ const SHOTS = path.join(BUILD, 'shots');
 
 // ---------- static server: /app -> mockup, /deck -> submission folder, /build -> build dir
 const MOUNTS = { '/app/': APP, '/deck/': SUB, '/build/': BUILD };
-const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.mjs': 'text/javascript', '.png': 'image/png', '.svg': 'image/svg+xml', '.json': 'application/json', '.woff2': 'font/woff2' };
+const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.mjs': 'text/javascript', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.svg': 'image/svg+xml', '.json': 'application/json', '.woff2': 'font/woff2' };
 const server = http.createServer((req, res) => {
   const u = decodeURIComponent(new URL(req.url, 'http://x').pathname);
   const m = Object.keys(MOUNTS).find(k => u.startsWith(k));
@@ -213,6 +213,10 @@ const top = k => `<div class="top"><div class="brand"><img src="/app/assets/favi
 const tags = v => `<div class="tags">${(v.tags || []).map(([t, kind]) => `<span class="tag ${kind || ''}">${esc(t)}</span>`).join('')}</div>`;
 const team = (cfg.teamName || '').trim(), unis = (cfg.universities || '').trim(), url = (cfg.liveUrl || '').trim();
 const members = (cfg.members || '').trim();
+// team photos: [{ name, photo }] with photo relative to video-maker/; missing files are skipped
+const photos = (cfg.teamPhotos || []).filter(p => p && p.photo && fs.existsSync(path.resolve(HERE, p.photo)));
+const photoGrid = () => `<div class="tgrid">${photos.map(p =>
+  `<figure><img src="/deck/video-maker/${p.photo.replace(/\\/g, '/').replace(/^\.?\//, '')}" alt=""><figcaption>${esc(p.name)}</figcaption></figure>`).join('')}</div>`;
 function frameHtml(seg) {
   const v = VISUALS[seg.visual], cap = esc(seg.text);
   const head = (cls = '') => `<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../fonts.css"><link rel="stylesheet" href="../frame.css"></head><body class="${cls}">`;
@@ -233,8 +237,9 @@ function frameHtml(seg) {
       `<p class="tag2">AI medicine safety and a hyperlocal pharmacy network for Bangladesh</p>` +
       `<div class="pills"><span class="pill teal">SDG 3.8 · Affordable essential medicines</span><span class="pill orange">SDG 3.d · Antimicrobial-resistance risk</span></div>` +
       (team ? `<p class="team"><b class="tname">Team ${esc(team)}</b>${unis ? ' · ' + esc(unis) : ''}` +
-        (members ? `<br>${esc(members)}` : '') + '</p>' : '') +
-      `</div><img class="tphone" src="../shots/${v.shot}.png" style="border-radius:${r}px" alt=""></div><div class="capband">${cap}</div></body></html>`;
+        (members && !photos.length ? `<br>${esc(members)}` : '') + '</p>' : '') + '</div>' +
+      (photos.length ? photoGrid() : `<img class="tphone" src="../shots/${v.shot}.png" style="border-radius:${r}px" alt="">`) +
+      `</div><div class="capband">${cap}</div></body></html>`;
   }
   if (v.layout === 'sdg') {
     return head() + top(seg.section) + `<div class="sdghead"><p class="eyebrow">UN Sustainable Development Goal 3</p><h2>Two targets, measured from day one</h2></div>` +
