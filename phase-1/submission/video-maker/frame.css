@@ -1,0 +1,69 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1920px; height: 1080px; overflow: hidden; }
+body { background: #F4F7F5; color: #10231F; font-family: 'Inter', Arial, sans-serif; position: relative; }
+body.dark { background: radial-gradient(1300px 800px at 78% 35%, #12423C 0%, #0B2F2B 62%); color: #E6F0ED; }
+body.clear { background: transparent; }
+
+/* Top bar with the four rulebook sections */
+.top { position: absolute; left: 0; top: 0; width: 1920px; height: 96px; padding: 0 100px; display: flex; align-items: center; justify-content: space-between; background: #fff; border-bottom: 1px solid #D3DFDA; }
+.brand { display: flex; align-items: center; gap: 14px; font-family: 'Plus Jakarta Sans', Arial, sans-serif; font-weight: 800; font-size: 30px; letter-spacing: -0.5px; }
+.brand img { width: 44px; height: 44px; }
+.rail { display: flex; gap: 10px; }
+.rail span { font-size: 20px; font-weight: 600; padding: 9px 18px; border-radius: 30px; background: #EEF3F1; color: #4A5A57; }
+.rail span.done { color: #0E6B5E; }
+.rail span.on { background: #0E6B5E; color: #F4F8F6; }
+
+.eyebrow { font-size: 22px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #0E6B5E; }
+body.dark .eyebrow { color: #8FDCCB; }
+h2 { font-family: 'Plus Jakarta Sans', Arial, sans-serif; font-weight: 800; font-size: 68px; line-height: 1.06; letter-spacing: -1.5px; }
+.tags { display: flex; flex-wrap: wrap; gap: 12px; }
+.tag { font-size: 24px; font-weight: 600; padding: 9px 18px; border-radius: 12px; background: #D5ECE6; color: #0A4F45; }
+.tag.ai { background: #F7E1D6; color: #8A3414; }
+.note { font-size: 21px; color: #4A5A57; }
+
+/* Phone layout */
+.left { position: absolute; left: 100px; top: 150px; bottom: 48px; width: 900px; display: flex; flex-direction: column; gap: 24px; }
+.cap { margin-top: auto; background: #fff; border: 1px solid #D3DFDA; border-left: 8px solid #0E6B5E; border-radius: 20px; padding: 30px 34px; font-size: 38px; line-height: 1.32; font-weight: 500; }
+.phone { position: absolute; top: 124px; height: 928px; box-shadow: 0 30px 60px -24px rgba(11, 47, 43, 0.4); }
+
+/* Wide layout */
+.whead { position: absolute; left: 100px; right: 100px; top: 122px; height: 64px; display: flex; align-items: center; gap: 28px; }
+.whead h2 { font-size: 44px; letter-spacing: -1px; white-space: nowrap; }
+.wshot { position: absolute; top: 206px; left: 50%; transform: translateX(-50%); height: 670px; border-radius: 16px; border: 1px solid #D3DFDA; box-shadow: 0 24px 50px -24px rgba(11, 47, 43, 0.4); }
+.capband { position: absolute; left: 100px; right: 100px; bottom: 40px; height: 140px; display: flex; align-items: center; background: #fff; border: 1px solid #D3DFDA; border-left: 8px solid #0E6B5E; border-radius: 20px; padding: 0 36px; font-size: 36px; line-height: 1.3; font-weight: 500; }
+body.dark .capband { background: rgba(255, 255, 255, 0.07); border-color: rgba(255, 255, 255, 0.14); border-left-color: #8FDCCB; color: #E6F0ED; }
+
+/* Title card */
+.title { position: absolute; left: 120px; right: 140px; top: 60px; bottom: 200px; display: flex; align-items: center; justify-content: space-between; }
+.tleft { width: 1120px; display: flex; flex-direction: column; gap: 26px; }
+.logo { width: 96px; height: 96px; }
+h1 { font-family: 'Plus Jakarta Sans', Arial, sans-serif; font-weight: 800; font-size: 150px; line-height: 1; letter-spacing: -4px; color: #F4F8F6; }
+.tag2 { font-family: 'Plus Jakarta Sans', Arial, sans-serif; font-weight: 600; font-size: 46px; line-height: 1.15; color: #8FDCCB; }
+.pills { display: flex; gap: 14px; flex-wrap: wrap; }
+.pill { font-size: 24px; font-weight: 600; padding: 10px 22px; border-radius: 40px; }
+.pill.teal { background: #D5ECE6; color: #0A4F45; }
+.pill.orange { background: #F7E1D6; color: #8A3414; }
+.pill.ghost { background: rgba(255, 255, 255, 0.1); color: #E6F0ED; }
+.team { font-size: 30px; color: #B9D3CC; }
+.tphone { height: 790px; box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.6); }
+
+/* SDG */
+.sdghead { position: absolute; left: 100px; top: 140px; display: flex; flex-direction: column; gap: 12px; }
+.sdgs { position: absolute; left: 100px; right: 100px; top: 330px; height: 530px; display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+.sdg { border-radius: 28px; padding: 44px 48px; display: flex; flex-direction: column; gap: 14px; }
+.sdg .k { font-family: 'Plus Jakarta Sans', Arial, sans-serif; font-weight: 800; font-size: 76px; letter-spacing: -1.5px; line-height: 1.05; }
+.sdg .s { font-size: 36px; font-weight: 700; }
+.sdg .m { font-size: 22px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; margin-top: 18px; opacity: 0.85; }
+.sdg ul { font-size: 32px; line-height: 1.35; padding-left: 36px; }
+.sdg.a { background: #0E6B5E; color: #F4F8F6; }
+.sdg.b { background: #F7E1D6; color: #10231F; }
+.sdg.b .k, .sdg.b .m { color: #8A3414; }
+
+/* End card */
+.end { position: absolute; left: 0; right: 0; top: 0; bottom: 200px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 30px; text-align: center; }
+.end h1 { font-size: 140px; }
+.end .tag2 { font-size: 52px; }
+.end .url { font-size: 34px; color: #F4F8F6; font-weight: 600; }
+
+/* AI-voice disclosure overlay (narrated version only) */
+.ailabel { position: absolute; left: 400px; top: 26px; font-size: 19px; font-weight: 600; padding: 9px 18px; border-radius: 24px; background: rgba(16, 35, 31, 0.9); color: #fff; }

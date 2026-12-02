@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RxGuard BD · Static UI mockup (Aethermind 2026, Round 1)</title>
+  <meta name="description" content="RxGuard BD: AI medicine safety and a hyperlocal pharmacy network for Bangladesh. Static frontend mockup for the Aethermind 2026 Round 1 submission.">
+  <meta name="theme-color" content="#0e6b5e">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Hind+Siliguri:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#/">
+      <img src="assets/favicon.svg" width="32" height="32" alt="">
+      <span>RxGuard BD<small>AI medicine safety · Bangladesh</small></span>
+    </a>
+    <nav class="modes" aria-label="Views">
+      <a href="#/" data-mode="patient">Patient app</a>
+      <a href="#/pharmacy" data-mode="pharmacy">Pharmacy OS</a>
+      <a href="#/about" data-mode="about">About</a>
+    </nav>
+    <span class="demo-pill">Static Round 1 mockup · sample data</span>
+  </header>
+  <main id="stage"></main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <noscript><p style="padding:24px">This mockup needs JavaScript to switch screens.</p></noscript>
+  <script src="assets/data.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
