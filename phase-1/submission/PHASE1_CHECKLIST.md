@@ -28,7 +28,7 @@ Local copies in this folder:
 - [`RxGuard_BD_Pitch_Deck.html`](RxGuard_BD_Pitch_Deck.html): same deck with fonts and images built in. To regenerate the PDF after filling the placeholders, open it in Edge or Chrome, press Ctrl+P, choose *Save as PDF*, set margins to *None* and turn on *Background graphics*.
 
 - [ ] Fill in the placeholders in the deck editor:
-  - Slide 1: `[Team name]`, `[University 1], [University 2]` (the mockup URL is already filled in)
+  - Slide 1: done (Team Cooking Dragons · BUET · rxguard-bd.vercel.app)
   - Slide 4: the three `[__] / 10`, `[__] / 15` interview results and one real quote (see the field interview guide below)
 - [ ] Export as **PDF** from the deck page
 - [ ] Upload to Google Drive. Share it as **"Anyone with the link: Viewer"** and test it in a private window.

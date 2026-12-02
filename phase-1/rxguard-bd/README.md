@@ -110,14 +110,16 @@ Year-1 target: 1,500 Dhaka pharmacies, onboarded in dense clusters (Mitford, Mir
 - **3.8:** BDT and % saved per prescription. Major/Moderate interactions and duplicate medicines caught before purchase.
 - **3.d:** % of Watch/Reserve antibiotics flagged with course guidance. Course-completion rate from reminder check-ins.
 
-## Team
+## Team: Cooking Dragons (BUET)
 
 | Member | Role | University | GitHub |
 |---|---|---|---|
-| `<Name>` (Team Leader) | Product, pitch & field research | `<University>` | `@<handle>` |
-| `<Name>` | AI / ML | `<University>` | `@<handle>` |
-| `<Name>` | Backend & data | `<University>` | `@<handle>` |
-| `<Name>` | Frontend | `<University>` | `@<handle>` |
+| Kazi Asef Kabir | `<role>` | BUET | [asef69](https://github.com/asef69) |
+| Arib Zaman | `<role>` | BUET | `<handle>` |
+| Mahdiat Tarannum | `<role>` | BUET | `<handle>` |
+| Adiba Noor Morshed | `<role>` | BUET | `<handle>` |
+
+Planned roles to assign: Team Leader (product, pitch and field research) · AI / ML · Backend and data · Frontend.
 
 ## Run the mockup locally
 
